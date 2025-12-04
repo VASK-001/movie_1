@@ -1,0 +1,78 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Добавить фильм{% endblock %}
+
+{% block content %}
+    <h1>Добавить новый фильм</h1>
+    
+    <form method="POST" style="max-width: 800px;">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+        <div style="background: #fee; color: #c33; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">
+            <strong>Исправьте ошибки:</strong>
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        
+        <div class="form-group">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {{ form.title.errors }}
+            <span class="helptext">Полное название фильма</span>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                {{ form.country.label_tag }}
+                {{ form.country }}
+                {{ form.country.errors }}
+            </div>
+            
+            <div class="form-group">
+                {{ form.year.label_tag }}
+                {{ form.year }}
+                {{ form.year.errors }}
+                <span class="helptext">Год первого показа</span>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            {{ form.genre.label_tag }}
+            {{ form.genre }}
+            {{ form.genre.errors }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.director.label_tag }}
+            {{ form.director }}
+            {{ form.director.errors }}
+            <span class="helptext">Фамилия и имя режиссёра</span>
+        </div>
+        
+        <div class="form-group">
+            {{ form.actors.label_tag }}
+            {{ form.actors }}
+            {{ form.actors.errors }}
+            <span class="helptext">Через запятую: Том Хэнкс, Мерил Стрип</span>
+        </div>
+        
+        <div class="form-group">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.review.label_tag }}
+            {{ form.review }}
+            {{ form.review.errors }}
+            <span class="helptext">Ваше личное мнение о фильме</span>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success" style="flex: 1;">Сохранить фильм</button>
+            <a href="{% url 'films:movie_list' %}" class="btn" style="flex: 0;">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

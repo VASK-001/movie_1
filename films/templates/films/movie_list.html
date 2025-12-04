@@ -1,0 +1,42 @@
+{% extends 'films/base.html' %}
+
+{% block title %}Список фильмов{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="margin: 0;">Каталог фильмов</h1>
+        <a href="/add/" class="btn btn-success">+ Добавить фильм</a>
+    </div>
+
+    {% if movies %}
+        <p>Найдено фильмов: <strong>{{ movies|length }}</strong></p>
+        
+        {% for movie in movies %}
+        <div class="movie-card">
+            <h2>{{ movie.title }} ({{ movie.year }})</h2>
+            
+            <div style="margin-bottom: 1rem;">
+                <span class="genre-badge">{{ movie.get_genre_display }}</span>
+                <span style="color: #7f8c8d;">| Страна: {{ movie.country }} | Режиссёр: {{ movie.director }}</span>
+            </div>
+            
+            <h3 style="color: #2c3e50; margin-top: 1.5rem;">📝 Описание:</h3>
+            <p>{{ movie.description|linebreaks }}</p>
+            
+            <h3 style="color: #2c3e50;">👨‍👩‍👧‍👦 Актёры:</h3>
+            <p>{{ movie.actors|linebreaks }}</p>
+            
+            <h3 style="color: #2c3e50;">💬 Отзыв:</h3>
+            <p style="background: #f8f9fa; padding: 1rem; border-radius: 4px; border-left: 4px solid #3498db;">
+                {{ movie.review|linebreaks }}
+            </p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+            <h3 style="color: #7f8c8d;">Пока нет фильмов в базе</h3>
+            <p>Будьте первым, кто добавит фильм!</p>
+            <a href="{% url 'films:add_movie' %}" class="add-btn">+ Добавить новый фильм</a>
+        </div>
+    {% endif %}
+{% endblock %}
